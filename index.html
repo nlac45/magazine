@@ -29,16 +29,17 @@
   --ink:#151515;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}         /* 스크롤바 없음 (러브로그 iframe용) */
 body{
-  min-height:100vh;background:#fff;
-  display:flex;align-items:center;justify-content:center;padding:40px 2vw;
+  background:#fff;
+  display:flex;align-items:center;justify-content:center;padding:0 2vw 22px;
   font-family:"Inter","Noto Sans JP",sans-serif;color:var(--ink);
   -webkit-font-smoothing:antialiased;
 }
 
 /* ───────── 책 ───────── */
 .book{
-  position:relative;width:min(1180px,96vw);aspect-ratio:685/474;
+  position:relative;width:min(1180px,96vw,calc((100vh - 64px) * 685 / 474));aspect-ratio:685/474;
   perspective:9000px;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:grab;
 }
 .book.dragging{cursor:grabbing}
@@ -93,7 +94,7 @@ body{
 .cast.r{left:48.905%;width:51.095%;background:linear-gradient(to right,rgba(0,0,0,.55),rgba(0,0,0,.18) 25%,rgba(0,0,0,0) 70%)}
 .cast.l{left:0;width:48.905%;background:linear-gradient(to left,rgba(0,0,0,.5),rgba(0,0,0,.15) 25%,rgba(0,0,0,0) 70%)}
 
-.pager{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);
+.pager{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);
   font-family:"Inter",sans-serif;font-size:11px;font-weight:600;letter-spacing:.15em;color:#999}
 
 /* 공통 — 모든 크기는 페이지 폭(cqw) 기준 */
