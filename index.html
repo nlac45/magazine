@@ -514,7 +514,7 @@ body{
     const sheep = document.createElement('i');
     walker.append(sheep); book.append(walker);
     const DIST = 552;                       // 이동 거리(양 폭의 %): 오른쪽 페이지 → 왼쪽 페이지 왼쪽 아래
-    const IDLE = 2.6, WALK = 6.8, HOP = 0.42; // 쉬는 시간, 걷는 시간, 한 번 뛰는 시간(초)
+    const IDLE = 0, WALK = 6.8, HOP = 0.42;   // 쉬는 시간(0 = 안 쉼), 걷는 시간, 한 번 뛰는 시간(초)
     const CYCLE = 2 * (IDLE + WALK);
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const t0 = performance.now();
@@ -523,7 +523,7 @@ body{
       if (!still) {
         const t = ((now - t0) / 1000) % CYCLE;
         let x = 0, face = 1, hop = 0;        // face 1 = 왼쪽 보기(원본), -1 = 오른쪽 보기
-        const ease = u => 0.75 * u + 0.25 * (0.5 - 0.5 * Math.cos(Math.PI * u));
+        const ease = u => 0.9 * u + 0.1 * (0.5 - 0.5 * Math.cos(Math.PI * u));
         if (t < IDLE) { x = 0; face = 1; }
         else if (t < IDLE + WALK) { const w = t - IDLE; x = ease(w / WALK); face = 1; hop = w; }
         else if (t < 2 * IDLE + WALK) { x = 1; face = (t - IDLE - WALK) < IDLE * 0.55 ? 1 : -1; }
